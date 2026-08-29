@@ -36,7 +36,8 @@ Pièges rencontrés :
 - `scoreboard?dates=…` plafonne à **100 événements** quelle que soit la plage :
   inutilisable pour une saison entière, d'où l'approche `schedule`.
 - ESPN **n'a pas de portraits** pour les joueurs de football ; le roster fournit
-  en revanche un drapeau de nationalité, utilisé à la place.
+  en revanche un drapeau de nationalité, utilisé sur les cartes joueur. Les
+  portraits viennent des fichiers fournis par l'utilisateur.
 - ESPN renvoie parfois du HTML au lieu du JSON : `EspnClient` retente une fois
   puis rend `null` plutôt que de planter.
 
@@ -125,6 +126,11 @@ s'affiche en géant translucide derrière lui.
 large, cadrage identique. Fournies par l'utilisateur (realmadrid.com) : **ESPN
 n'a aucun portrait pour le football**.
 
+Elles sont **exclues du dépôt** (visuels officiels du club) : `.gitignore`
+écarte `assets/players/*.webp` et `*.png`, seul `.gitkeep` est versionné —
+sans le dossier, la déclaration d'assets du `pubspec` fait échouer le build
+sur un clone frais. Les fichiers restent en local.
+
 L'association joueur ↔ photo est **manuelle et par identifiant ESPN**
 (`lib/data/player_photos.dart`). Un appariement automatique par nom se trompe
 silencieusement — « BRAHIM » correspond aussi à *Ibrahima* Konaté. À reprendre
@@ -173,7 +179,22 @@ Régénérer après un changement visuel :
   rafraîchissement automatique toutes les 45 s **uniquement si un match est en
   cours**.
 - `lib/screens/` — 4 onglets : Accueil, Matchs, Effectif, Classement, plus la
-  feuille de match.
+  feuille de match et `loading_screen.dart`.
+- `lib/widgets/` — les briques du design system : `ArchPanel`,
+  `CutCornerClipper`, `DashedBadge`/`DashedCrest`, `PlayerCard`, `Reveal`,
+  `GlitchText`, `Shimmer`, `AppNavBar`, `RemoteLogo`.
+- `lib/util/clock.dart` — horloge injectable, indispensable pour figer les
+  captures contenant un compte à rebours.
+
+## Dépôt
+
+`git@github.com-ssbx:ssbx04/mi_madrid.git`, branche `main`.
+
+L'utilisateur a **deux identités SSH** : `github.com-ssbx` (perso, compte
+`ssbx04`) et `github.com-refonte` (travail). L'URL du remote doit passer par
+l'alias, sinon `github.com` prend la clé par défaut. Son identité git
+**globale** est celle du travail : ce dépôt porte donc une identité **locale**
+(`ssbx04` / `asacademique@gmail.com`).
 
 ## Build
 
@@ -185,6 +206,12 @@ environnement.
 
 La permission `INTERNET` a été ajoutée au manifeste principal : Flutter ne
 l'inclut que dans les builds debug/profile, l'app release serait sans réseau.
+
+## État au 2026-08-29
+
+Terminés et conformes au design system : **Accueil** (affiche du prochain
+match) et **Effectif** (cartes en grille). La barre de navigation et l'écran
+de chargement aussi.
 
 ## Reste à faire
 
